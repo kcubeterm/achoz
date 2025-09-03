@@ -1,8 +1,8 @@
 import os
 import textract
-import global_var
+from . import global_var
 from mimetypes import guess_extension
-import text_cleaner
+from . import text_cleaner
 class extractor:
     def __init__(self):
         self.self = None

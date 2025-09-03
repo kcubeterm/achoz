@@ -1,4 +1,4 @@
-import file_lister
+from . import file_lister
 import os
 import signal
 import sqlite3
@@ -11,10 +11,10 @@ import pyinotify
 import schedule
 from requests import get
 
-import crawler
-import global_var
-import index_mngr
-import server
+from . import crawler
+from . import global_var
+from . import index_mngr
+from . import server
 
 
 def set_priority():

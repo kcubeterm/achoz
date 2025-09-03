@@ -3,3 +3,36 @@ sample/test
 *.egg-info
 build
 dist
+
+# Testing related
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+
+# Claude settings
+.claude/
+
+# Virtual environments
+.venv/
+.env/
+venv/
+env/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/

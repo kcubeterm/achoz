@@ -1,7 +1,7 @@
-import global_var
+from . import global_var
 import os
 import sqlite3
-from get_obj_size import _sizeof
+from .get_obj_size import _sizeof
 def uid_updater(id:list,uid:str):
     uid = int(uid)
     for i in id:

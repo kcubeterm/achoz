@@ -1,8 +1,8 @@
 import os
 from threading import local 
-from unique_id_generator import uniqueid
-import list_write as lw  
-import global_var
+from .unique_id_generator import uniqueid
+from . import list_write as lw  
+from . import global_var
 import sqlite3
 import time
 import re

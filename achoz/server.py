@@ -4,7 +4,7 @@ from pyramid.config import Configurator
 from pyramid.view import view_config
 from pyramid.response import FileResponse
 import os
-import global_var
+from . import global_var
 
 
 static_path = os.path.join(os.path.dirname(__file__),'static')
