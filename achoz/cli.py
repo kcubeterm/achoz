@@ -4,10 +4,10 @@ import json
 import os
 import sys
 sys.path.insert(1,os.path.dirname(__file__))
-import central_controller
-import config
-import global_var
-import meili_installer
+from . import central_controller
+from . import config
+from . import global_var
+from . import meili_installer
 import signal
 
 def config_creator(args,config_path):

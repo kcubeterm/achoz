@@ -1,0 +1,97 @@
+[tool.poetry]
+name = "achoz"
+version = "0.3.65"
+description = "Search through all your documents like web"
+authors = ["Krishna Kanhaiya <kcubeterm@gmail.com>"]
+license = "AGPL-3"
+readme = "README.md"
+packages = [{include = "achoz"}]
+
+classifiers = [
+    "Environment :: Console",
+    "Environment :: Web Environment",
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Operating System :: Unix",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Text Processing",
+    "Topic :: Text Processing :: Indexing"
+]
+
+[tool.poetry.scripts]
+achoz = "achoz.cli:cli"
+
+[tool.poetry.dependencies]
+python = "^3.8"
+meilisearch = ">=0.18.3"
+pyramid = ">=2.0"
+pyinotify = ">=0.9.6"
+requests = ">=2.22.0"
+schedule = ">=1.1.0"
+textract = ">=1.6.5"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.11.1"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--verbose",
+    "--cov=achoz",
+    "--cov-report=term-missing",
+    "--cov-report=html:htmlcov",
+    "--cov-report=xml:coverage.xml",
+    "--cov-fail-under=80"
+]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = [
+    "unit: marks tests as unit tests",
+    "integration: marks tests as integration tests",
+    "slow: marks tests as slow tests"
+]
+
+[tool.coverage.run]
+source = ["achoz"]
+omit = [
+    "*/tests/*",
+    "*/test_*.py",
+    "*/__pycache__/*",
+    "*/.*",
+    "setup.py"
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:"
+]
+show_missing = true
+precision = 2
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.coverage.xml]
+output = "coverage.xml"

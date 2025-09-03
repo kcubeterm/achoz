@@ -3,7 +3,7 @@ from distutils import extension
 import json
 import os
 import meilisearch
-import global_var
+from . import global_var
 
 def path_expander(list_of_path):
     output=[]

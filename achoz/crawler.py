@@ -1,8 +1,8 @@
 
-import text_extractor
+from . import text_extractor
 import os
-from unique_id_generator import uniqueid
-import global_var
+from .unique_id_generator import uniqueid
+from . import global_var
 import sqlite3
 import time
 
